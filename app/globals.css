@@ -1,26 +1,143 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --cobalt: #1b2fd1;
+  --cobalt-dark: #1424a6;
+  --ink: #0d0f1f;
+  --paper: #eef0f6;
+  --paper-alt: #e4e7f0;
+  --tape: #ffd21f;
+  --white: #ffffff;
+  --muted: #4b5068;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-cobalt: var(--cobalt);
+  --color-cobalt-dark: var(--cobalt-dark);
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-paper-alt: var(--paper-alt);
+  --color-tape: var(--tape);
+  --font-sans: var(--font-instrument-sans), "Instrument Sans", system-ui, sans-serif;
+  --font-display: var(--font-big-shoulders), "Big Shoulders", "Big Shoulders Display", Impact, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-instrument-sans), "Instrument Sans", system-ui, sans-serif;
+  line-height: 1.6;
+  overflow-x: clip;
+}
+
+/* Accessible high-contrast focus ring */
+:focus-visible {
+  outline: 3px solid var(--tape);
+  outline-offset: 3px;
+}
+
+.focus-on-light:focus-visible {
+  outline: 3px solid var(--cobalt);
+  outline-offset: 3px;
+}
+
+/* Faint 12-column design-tool layout grid for the hero */
+.hero-grid-overlay {
+  background-image: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0.065) 1px,
+    transparent 1px
+  );
+  background-size: calc(100% / 12) 100%;
+}
+
+/* Figma-style subtle dot grid option for section rhythm */
+.paper-grid-subtle {
+  background-image: radial-gradient(rgba(13, 15, 31, 0.055) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Selection outline with quiet corner handles on hover */
+.figma-handle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background-color: var(--white);
+  border: 1.5px solid var(--cobalt);
+  opacity: 0;
+  transition: opacity 0.18s ease;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.figma-handle--tl {
+  top: -4px;
+  left: -4px;
+}
+.figma-handle--tr {
+  top: -4px;
+  right: -4px;
+}
+.figma-handle--bl {
+  bottom: -4px;
+  left: -4px;
+}
+.figma-handle--br {
+  bottom: -4px;
+  right: -4px;
+}
+
+.group:hover .figma-handle,
+.group:focus-within .figma-handle {
+  opacity: 1;
+}
+
+/* Display typography helpers */
+.font-display {
+  font-family: var(--font-big-shoulders), "Big Shoulders Display", Impact, sans-serif;
+}
+
+/* Subtle horizontal marquee for the yellow tape strip */
+@keyframes ribbon-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.ribbon-track {
+  display: flex;
+  width: max-content;
+  animation: ribbon-scroll 30s linear infinite;
+}
+
+.ribbon-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ribbon-track {
+    animation: none;
+  }
 }

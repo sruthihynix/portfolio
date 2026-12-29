@@ -110,7 +110,7 @@ export const portfolio = {
       href: "/resume.pdf",
     },
     portrait: {
-      src: "/images/sruthi-portrait.jpg",
+      src: "/images/sruthi-portrait.jpeg",
       alt: "Portrait of Sruthi Suresh, UI/UX Designer based in Kochi",
       caption: "Frame 01 · The designer",
       dimensions: "1024 × 1270",
